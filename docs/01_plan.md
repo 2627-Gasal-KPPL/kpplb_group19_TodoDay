@@ -1,7 +1,17 @@
 # Project Plan: TodoDay
 
+## App
+TodoDay adalah aplikasi to-do list berbasis CLI. Dimana pengguna dapat menambah, melihat, menyelesaikan, dan menghapus tugas melalui perintah teks, serta melihat laporan singkat jumlah tugas yang tertunda dan yang sudah selesai.
+
 ## Problem & Users
-Para pelajar sering kesulitan mengatur Waktu dan jadwal karena banyaknya tugas yang diterima, bahkan tak jarang melewatkan deadline tugas karena lupa akibat kewalahan. Aplikasi ini dibuat untuk para pelajar yang butuh bantuan untuk me-manage tugas-tugas mereka.
+Di tengah banyaknya aktivitas sehari-hari, tugas mudah menumpuk dan terlupakan karena tidak dicatat di satu tempat yang praktis. Akibatnya, orang sulit mengatur prioritas dan waktunya. TodoDay dibuat untuk siapa saja yang membutuhkan cara cepat dan sederhana untuk mencatat dan mengelola tugas langsung dari terminal.
+
+## Planned Features
+- Menambah tugas
+- Melihat daftar tugas yang belum selesai
+- Menandai tugas sebagai selesai
+- Menghapus tugas
+- Melihat laporan (jumlah tugas tertunda dan selesai)
 
 ## SDLC Method
 Waterfall. Kebutuhan aplikasinya sudah jelas dan tahapannya berurutan, sehingga risiko perubahan besar di tengah jalan rendah.
@@ -19,6 +29,5 @@ Waterfall. Kebutuhan aplikasinya sudah jelas dan tahapannya berurutan, sehingga 
 | 2 | Requirements & Use Cases | `02_requirements.md`, `03_use_case/` |
 | 3 | Design | `04_design.md` |
 | 4-5 | Code | `todo.py` |
-| 6 | README | `README.md` |
-| 7 | Testing | `05_testing.md` |
+| 6-7 | Testing | `05_testing.md` |
 | 8-9 | Slides & Finalization | `slides.pdf` |
