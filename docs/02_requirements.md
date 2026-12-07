@@ -3,13 +3,13 @@
 ## Kebutuhan Fungsional
 | Kode | Kebutuhan Pengguna | Kebutuhan Fungsional |
 |---|---|---|
-| R1 | | Menambahkan tugas baru | Sistem menyimpan tugas ke daftar dan menampilkan konfirmasi |
-| R2 | | Melihat tugas yang belum selesai | Sistem menampilkan daftar tugas beserta nomornya |
-| R3 | | Menghapus tugas | Sistem menghapus tugas berdasarkan nomor |
-| R4 | | Menandai tugas selesai | Sistem mencatat tugas ke `done.txt` beserta tanggal selesai, lalu menghapusnya dari daftar tugas yang belum selesai |
-| R5 | | Melihat jumlah tugas | Sistem menampilkan jumlah tugas tertunda dan tugas selesai |
-| R6 | | Melihat tugas pada hari tertentu | Sistem menampilkan daftar tugas berdasarkan hari yang telah disimpan oleh user |
-| R7 | | Mengetahui cara memakai aplikasi | Sistem menampilkan daftar perintah yang tersedia |
+| R1 | Menambahkan tugas baru | Sistem menyimpan tugas ke daftar dan menampilkan konfirmasi |
+| R2 | Melihat tugas yang belum selesai | Sistem menampilkan daftar tugas beserta nomornya |
+| R3 | Menghapus tugas | Sistem menghapus tugas berdasarkan nomor |
+| R4 | Menandai tugas selesai | Sistem mencatat tugas ke `done.txt` beserta tanggal selesai, lalu menghapusnya dari daftar tugas yang belum selesai |
+| R5 | Melihat jumlah tugas | Sistem menampilkan jumlah tugas tertunda dan tugas selesai |
+| R6 | Melihat tugas pada hari tertentu | Sistem menampilkan daftar tugas berdasarkan hari yang telah disimpan oleh user |
+| R7 | Mengetahui cara memakai aplikasi | Sistem menampilkan daftar perintah yang tersedia |
 
 ## Kebutuhan Non-Fungsional
  
