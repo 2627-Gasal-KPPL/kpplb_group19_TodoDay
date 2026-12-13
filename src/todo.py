@@ -5,18 +5,29 @@ from pathlib import Path
 TODO_FILE = Path("data/todo.txt")  # one task per line: date|title
 DONE_FILE = Path("data/done.txt")  # task date|title|completion date
 FILE_ENCODING = "utf-8"
-DATE_FORMAT = "%Y-%m-%d"
+DATE_FORMAT = "%y-%m-%d"
 
-HELP_TEXT = """TodoDay commands:
-    add <title>                  Add a task (dated today)
-    add <title> - <YYYY-MM-DD>   Add a task for a specific date
-    list                         Show unfinished tasks
-    done <number>                Mark a task as done
-    delete <number>              Delete a task
-    count                        Show pending and completed counts
-    day                          Show all tasks (pending and done) for today
-    day <YYYY-MM-DD>             Show all tasks on a specific date
-    help                         Show this commands"""
+HELP_TEXT = """Command TodoDay:
+    add <judul>                  Tambah tugas (tanggal hari ini)
+    add <judul> - <YYYY-MM-DD>   Tambah tugas untuk tanggal tertentu
+    list                         Tampilkan tugas yang belum selesai
+    done <nomor>                 Tandai tugas selesai
+    delete <nomor>               Hapus tugas
+    count                        Tampilkan jumlah tugas tertunda dan selesai
+    day                          Tampilkan semua tugas (tertunda dan selesai) hari ini
+    day <YYYY-MM-DD>             Tampilkan semua tugas pada tanggal tertentu
+    help                         Tampilkan daftar command
+
+Contoh pemakaian:
+    python src/todo.py add Final Project KPPL
+    python src/todo.py add Final Project KPPL - 2026-12-06
+    python src/todo.py list
+    python src/todo.py done 2
+    python src/todo.py delete 1
+    python src/todo.py count
+    python src/todo.py day
+    python src/todo.py day 2026-12-10
+    python src/todo.py help"""
 
 
 def parse_date(text):
@@ -53,40 +64,48 @@ def add_task(text):
         title, date_text = date_text, date.today().isoformat()
     title, date_text = title.strip(), date_text.strip()
 
-    if not title or "|" in title:
-        print("Error: title must not be empty or contain '|'.")
+    if not title:
+        print("Judul tidak boleh kosong")
+    elif "|" in title:
+        print("Judul tidak boleh mengandung '|'")
     elif parse_date(date_text) is None:
-        print("Error: date must be a valid YYYY-MM-DD.")
+        print("Format tanggal tidak valid, gunakan YYYY-MM-DD")
     else:
         tasks = load_tasks(TODO_FILE)
         tasks.append([date_text, title])
         save_tasks(TODO_FILE, tasks)
-        print(f'Task added: "{title}" ({date_text})')
+        print(f'Tugas ditambahkan: "{title}" ({date_text})')
 
 
 def list_tasks():
     tasks = load_tasks(TODO_FILE)
     if not tasks:
-        print("No pending tasks.")
+        print("Belum ada tugas")
     for number, (task_date, title) in enumerate(tasks, start=1):
         print(f"{number}. {title} ({task_date})")
 
 
 def delete_task(raw_number):
     tasks = load_tasks(TODO_FILE)
-    if not (raw_number.isdigit() and 1 <= int(raw_number) <= len(tasks)):
-        print(f"Error: task number '{raw_number}' does not exist.")
+    if not raw_number.isdigit():
+        print("Masukkan nomor yang valid")
+        return
+    if not 1 <= int(raw_number) <= len(tasks):
+        print("Tugas tidak ditemukan")
         return
 
-    _, title = tasks.pop(int(raw_number) - 1)
+    tasks.pop(int(raw_number) - 1)
     save_tasks(TODO_FILE, tasks)
-    print(f'Task deleted: "{title}"')
+    print("Tugas dihapus")
 
 
 def mark_done(raw_number):
     tasks = load_tasks(TODO_FILE)
-    if not (raw_number.isdigit() and 1 <= int(raw_number) <= len(tasks)):
-        print(f"Error: task number '{raw_number}' does not exist.")
+    if not raw_number.isdigit():
+        print("Masukkan nomor yang valid")
+        return
+    if not 1 <= int(raw_number) <= len(tasks):
+        print("Tugas tidak ditemukan")
         return
 
     task_date, title = tasks.pop(int(raw_number) - 1)
@@ -96,19 +115,19 @@ def mark_done(raw_number):
     # recorded twice instead of being lost.
     save_tasks(DONE_FILE, done_tasks)
     save_tasks(TODO_FILE, tasks)
-    print(f'Task done: "{title}"')
+    print("Tugas ditandai selesai")
 
 
 def count_tasks():
-    print(f"Pending: {len(load_tasks(TODO_FILE))} | " 
-          f"Completed: {len(load_tasks(DONE_FILE))}")
+    print(f"Tertunda: {len(load_tasks(TODO_FILE))}, " 
+          f"Selesai: {len(load_tasks(DONE_FILE))}")
 
 
 def tasks_by_date(raw_date=""):
     """Show every task (pending and done) dated today or on the given date."""
     target_date = parse_date(raw_date) if raw_date else date.today()
     if target_date is None:
-        print("Error: date must be a valid YYYY-MM-DD.")
+        print("Format tanggal tidak valid, gunakan YYYY-MM-DD")
         return
     target_text = target_date.isoformat()
 
@@ -121,11 +140,11 @@ def tasks_by_date(raw_date=""):
     done_tasks = [task for task in load_tasks(DONE_FILE) if task[0] == target_text]
 
     if not pending_tasks and not done_tasks:
-        print(f"No tasks on {target_text}.")
+        print(f"Tidak ada tugas pada tanggal {target_text}")
     for number, (_, title) in pending_tasks:
         print(f"[ ] {number}. {title}")
     for _, title, finished_date in done_tasks:
-        print(f"[x] {title} (done {finished_date})")
+        print(f"[x] {title} (selesai {finished_date})")
 
 
 def show_help():
@@ -155,8 +174,7 @@ def main():
     elif command in COMMANDS_WITH_ARGUMENT:
         COMMANDS_WITH_ARGUMENT[command](argument_text)
     else:
-        print(f"Error: unknown command '{command}'.")
-        show_help()
+        print("Perintah tidak dikenal. Ketik help untuk melihat daftar perintah")
 
 
 if __name__ == "__main__":
