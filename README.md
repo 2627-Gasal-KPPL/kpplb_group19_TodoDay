@@ -48,19 +48,19 @@ Catatan: nomor pada `done` dan `delete` adalah nomor yang tampil di hasil `list`
 
 ```
 $ python src/todo.py add Belajar KPPL
-Task added: "Belajar KPPL" (2026-12-13)
-
+Tugas ditambahkan: "Belajar KPPL" (2026-12-13)
+ 
 $ python src/todo.py list
 1. Belajar KPPL (2026-12-13)
-
+ 
 $ python src/todo.py done 1
-Task done: "Belajar KPPL"
-
+Tugas ditandai selesai
+ 
 $ python src/todo.py count
-Pending: 0 | Completed: 1
-
+Tertunda: 0, Selesai: 1
+ 
 $ python src/todo.py day
-[x] Belajar KPPL (done 2026-12-13)
+[x] Belajar KPPL (selesai 2026-12-13)
 ```
 
 Pada perintah `day`, tugas yang belum selesai ditandai `[ ]` (beserta nomornya) dan yang sudah selesai ditandai `[x]`.
@@ -69,10 +69,14 @@ Pada perintah `day`, tugas yang belum selesai ditandai `[ ]` (beserta nomornya) 
 
 | Situasi | Pesan |
 |---|---|
-| Judul kosong atau memuat `\|` | `Error: title must not be empty or contain '\|'.` |
-| Format tanggal salah | `Error: date must be a valid YYYY-MM-DD.` |
-| Nomor tidak ada atau bukan angka | `Error: task number '<nomor>' does not exist.` |
-| Perintah tidak dikenal | `Error: unknown command '<perintah>'.` lalu daftar bantuan |
+| Judul kosong | `Judul tidak boleh kosong` |
+| Judul memuat `\|` | `Judul tidak boleh mengandung '\|'` |
+| Format tanggal salah | `Format tanggal tidak valid, gunakan YYYY-MM-DD` |
+| Nomor tugas tidak ada | `Tugas tidak ditemukan` |
+| Nomor bukan angka | `Masukkan nomor yang valid` |
+| Belum ada tugas | `Belum ada tugas` |
+| Tidak ada tugas pada tanggal tertentu | `Tidak ada tugas pada tanggal <tanggal>` |
+| Perintah tidak dikenal | `Perintah tidak dikenal. Ketik help untuk melihat daftar perintah` |
 
 Format tanggal harus lengkap dengan nol di depan, misalnya `2026-01-05` (bukan `2026-1-5`).
 
