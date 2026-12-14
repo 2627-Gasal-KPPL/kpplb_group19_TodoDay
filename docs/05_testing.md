@@ -43,7 +43,7 @@
 | T38 | R9 | Jalankan `done 1` dengan penulisan `todo.txt` dipaksa gagal (disimulasikan dengan skrip kecil) | Tugas sudah tercatat di `done.txt` dan tidak hilang dari `todo.txt` | Tercatat di `done.txt` dan tetap ada di `todo.txt` | Pass |
 | T39 | R10 | `list` saat `data/todo.txt` berisi baris rusak (tanpa `\|`) | Pesan error yang jelas, aplikasi tidak crash | Crash: `ValueError: not enough values to unpack` | Fail |
 
-## Run 2
+## Run 2 (after fixing add feature, T33, T35, T39)
 | ID | Actual | Result |
 |----|--------|--------|
 | T4 | Tugas ditambahkan: "Belajar KPPL" (2026-12-14) | Pass |
