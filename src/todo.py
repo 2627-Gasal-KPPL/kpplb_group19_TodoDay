@@ -1,3 +1,4 @@
+import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -5,7 +6,7 @@ from pathlib import Path
 TODO_FILE = Path("data/todo.txt")  # one task per line: date|title
 DONE_FILE = Path("data/done.txt")  # task date|title|completion date
 FILE_ENCODING = "utf-8"
-DATE_FORMAT = "%y-%m-%d"
+DATE_FORMAT = "%Y-%m-%d"
 
 HELP_TEXT = """Command TodoDay:
     add <judul>                  Tambah tugas (tanggal hari ini)
@@ -47,7 +48,11 @@ def load_tasks(path):
             lines = file.read().splitlines()
     except FileNotFoundError:
         return []
-    return [line.split("|") for line in lines if line.strip()]
+    tasks = [line.split("|") for line in lines if line.strip()]
+    field_count = 3 if path == DONE_FILE else 2
+    if any(len(task) != field_count for task in tasks):
+        sys.exit(f"Data di {path} rusak")
+    return tasks
 
 
 def save_tasks(path, tasks):
@@ -60,8 +65,9 @@ def save_tasks(path, tasks):
 
 def add_task(text):
     title, delimiter, date_text = text.strip().rpartition(" - ")
-    if not delimiter:  # no " - ", so the whole text is the title
-        title, date_text = date_text, date.today().isoformat()
+    # A suffix that is not shaped like a date is part of the title.
+    if not delimiter or not re.fullmatch(r"\d+-\d+-\d+", date_text.strip()):
+        title, date_text = text, date.today().isoformat()
     title, date_text = title.strip(), date_text.strip()
 
     if not title:
@@ -175,6 +181,7 @@ def main():
         COMMANDS_WITH_ARGUMENT[command](argument_text)
     else:
         print("Perintah tidak dikenal. Ketik help untuk melihat daftar perintah")
+        show_help()
 
 
 if __name__ == "__main__":
