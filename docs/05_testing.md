@@ -42,3 +42,28 @@
 | T37 | R8 | Isi `data/todo.txt` dengan 1.000 tugas, lalu jalankan `list`, `count`, `day`, `done 1000`, `delete 999`, `add Tugas baru` | Setiap perintah selesai maksimal 1 detik | Semua selesai dalam 19–22 ms (`add` gagal karena bug tanggal) | Pass |
 | T38 | R9 | Jalankan `done 1` dengan penulisan `todo.txt` dipaksa gagal (disimulasikan dengan skrip kecil) | Tugas sudah tercatat di `done.txt` dan tidak hilang dari `todo.txt` | Tercatat di `done.txt` dan tetap ada di `todo.txt` | Pass |
 | T39 | R10 | `list` saat `data/todo.txt` berisi baris rusak (tanpa `\|`) | Pesan error yang jelas, aplikasi tidak crash | Crash: `ValueError: not enough values to unpack` | Fail |
+
+## Run 2
+| ID | Actual | Result |
+|----|--------|--------|
+| T4 | Tugas ditambahkan: "Belajar KPPL" (2026-12-14) | Pass |
+| T5 | Tugas ditambahkan: "Final Project KPPL" (2026-12-06) | Pass |
+| T6 | Tugas ditambahkan: "Kerjakan laporan" (2026-12-10) | Pass |
+| T11 | Tiga tugas tampil bernomor 1 sampai 3 beserta tanggalnya | Pass |
+| T12 | Tiga baris berformat `tanggal\|judul` | Pass |
+| T13 | Tugas ditandai selesai | Pass |
+| T14 | Tersisa "Final Project KPPL" dan "Kerjakan laporan" | Pass |
+| T15 | `2026-12-14\|Belajar KPPL\|2026-12-14` | Pass |
+| T21 | Tugas dihapus | Pass |
+| T22 | 1. Final Project KPPL (2026-12-06) | Pass |
+| T26 | Tertunda: 1, Selesai: 1 | Pass |
+| T27 | [ ] 1. Final Project KPPL | Pass |
+| T28 | [x] Belajar KPPL (selesai 2026-12-14) | Pass |
+| T29 | Tidak ada tugas pada tanggal 2026-12-25 | Pass |
+| T33 | Pesan error dan daftar perintah tampil | Pass |
+| T34 | Tugas tersimpan dan tampil benar, file valid UTF-8 | Pass |
+| T35 | Tugas ditambahkan: "Meeting - Review" (2026-12-14) | Pass |
+| T39 | Data di data/todo.txt rusak | Pass |
+ 
+## Summary
+39 test cases. Run 1: 21 pass, 18 fail. Run 2: semua pass.
