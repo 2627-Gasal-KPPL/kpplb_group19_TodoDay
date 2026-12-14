@@ -38,7 +38,7 @@
 | T33 | R7, R10 | `foo` (perintah tidak dikenal) | Pesan error dan daftar perintah, aplikasi tidak crash | Hanya pesan error, daftar perintah tidak tampil | Fail |
 | T34 | R11 | `add Tugas PBO 📚`, lalu `list`, lalu cek bahwa `data/todo.txt` berformat UTF-8 | Tugas tersimpan dan tampil dengan benar, file valid UTF-8 | Format tanggal tidak valid (tugas tidak tersimpan); `todo.txt` tidak ada | Fail |
 | T35 | R1 | `add Meeting - Review` (judul mengandung ` - ` tanpa tanggal) | Tugas tersimpan dengan judul lengkap "Meeting - Review" dan tanggal hari ini | Format tanggal tidak valid (tugas tidak tersimpan) | Fail |
-| T36 | R11 | `python --version` | Python 3 | Python 3.12.3 | Pass |
+| T36 | R11 | `python --version` | Python 3 | Python 3.14.6 | Pass |
 | T37 | R8 | Isi `data/todo.txt` dengan 1.000 tugas, lalu jalankan `list`, `count`, `day`, `done 1000`, `delete 999`, `add Tugas baru` | Setiap perintah selesai maksimal 1 detik | Semua selesai dalam 19–22 ms (`add` gagal karena bug tanggal) | Pass |
 | T38 | R9 | Jalankan `done 1` dengan penulisan `todo.txt` dipaksa gagal (disimulasikan dengan skrip kecil) | Tugas sudah tercatat di `done.txt` dan tidak hilang dari `todo.txt` | Tercatat di `done.txt` dan tetap ada di `todo.txt` | Pass |
 | T39 | R10 | `list` saat `data/todo.txt` berisi baris rusak (tanpa `\|`) | Pesan error yang jelas, aplikasi tidak crash | Crash: `ValueError: not enough values to unpack` | Fail |
